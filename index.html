@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>Ink & Fold Studio</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500&display=swap" rel="stylesheet">
+
+<style>
+
+body{
+background:#faf7f2;
+font-family:Arial;
+margin:0;
+color:#333;
+}
+
+header{
+text-align:center;
+padding:35px;
+background:#f2e9dc;
+border-bottom-left-radius:25px;
+border-bottom-right-radius:25px;
+}
+
+h1{
+font-family:'Playfair Display', serif;
+font-size:42px;
+margin:0;
+}
+
+nav{
+text-align:center;
+padding:15px;
+background:white;
+border-radius:20px;
+margin:20px;
+}
+
+nav a{
+margin:10px;
+text-decoration:none;
+font-weight:bold;
+color:#333;
+}
+
+section{
+max-width:900px;
+margin:auto;
+padding:40px;
+}
+
+.about{
+background:white;
+padding:30px;
+border-radius:25px;
+box-shadow:0 2px 6px rgba(0,0,0,0.1);
+}
+
+.products{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+gap:20px;
+}
+
+.product{
+background:white;
+padding:15px;
+border-radius:20px;
+box-shadow:0 2px 5px rgba(0,0,0,0.1);
+text-align:center;
+}
+
+.product img{
+width:100%;
+border-radius:15px;
+}
+
+button{
+background:#d4a373;
+border:none;
+padding:12px 18px;
+border-radius:20px;
+cursor:pointer;
+font-size:15px;
+color:white;
+}
+
+button:hover{
+background:#c28d5c;
+}
+
+form{
+background:white;
+padding:25px;
+border-radius:25px;
+box-shadow:0 2px 6px rgba(0,0,0,0.1);
+}
+
+input, select, textarea{
+width:100%;
+padding:10px;
+margin-bottom:15px;
+border:1px solid #ccc;
+border-radius:15px;
+}
+
+.gallery{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:20px;
+}
+
+.gallery img{
+width:100%;
+border-radius:20px;
+}
+
+.faq{
+background:white;
+padding:15px;
+margin-bottom:10px;
+border-radius:15px;
+cursor:pointer;
+}
+
+.faq p{
+display:none;
+margin-top:10px;
+}
+
+footer{
+text-align:center;
+padding:30px;
+background:#f2e9dc;
+border-top-left-radius:25px;
+border-top-right-radius:25px;
+margin-top:40px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+
+<h1>Ink & Fold Studio</h1>
+<p>Handmade cards crafted with care</p>
+
+</header>
+
+<nav>
+
+<a href="#about">About</a>
+<a href="#products">Products</a>
+<a href="#order">Order</a>
+<a href="#gallery">Gallery</a>
+<a href="#faq">FAQ</a>
+
+</nav>
+
+<section id="about">
+
+<div class="about">
+
+<h2>About Ink & Fold Studio</h2>
+
+<p>
+Ink & Fold Studio was created by a young artist based in London who has loved drawing
+and making cards from a very young age. What began as a fun creative hobby slowly
+grew into a way of sharing handmade art with others.
+</p>
+
+<p>
+Every card is carefully designed and made by hand with creativity and attention
+to detail. The goal of Ink & Fold Studio is simple — to spread joy through
+thoughtful handmade cards for special moments.
+</p>
+
+</div>
+
+</section>
+
+<section id="products">
+
+<h2>Our Cards</h2>
+
+<div class="products">
+
+<div class="product">
+
+<img src="https://images.unsplash.com/photo-1607344645866-009c320b63e0">
+
+<h3>Pre-Made Handmade Card</h3>
+
+<p>£2.50</p>
+
+<button onclick="selectProduct('Pre-Made Handmade Card (£2.50)')">
+Buy This Card
+</button>
+
+</div>
+
+<div class="product">
+
+<img src="https://images.unsplash.com/photo-1513807762437-8c8dee6b3776">
+
+<h3>Personalised Card</h3>
+
+<p>£3</p>
+
+<button onclick="selectProduct('Personalised Card (£3)')">
+Buy This Card
+</button>
+
+</div>
+
+<div class="product">
+
+<img src="https://images.unsplash.com/photo-1580136579312-94651dfd596d">
+
+<h3>Personalised Drawing Card</h3>
+
+<p>£4</p>
+
+<button onclick="selectProduct('Personalised Drawing Card (£4)')">
+Buy This Card
+</button>
+
+</div>
+
+<div class="product">
+
+<img src="https://images.unsplash.com/photo-1515934751635-c81c6bc9a2d8">
+
+<h3>Premium Pack</h3>
+
+<p>£15</p>
+
+<button onclick="selectProduct('Premium Pack (£15)')">
+Buy This Card
+</button>
+
+</div>
+
+</div>
+
+</section>
+
+<section id="order">
+
+<h2>Order Your Card</h2>
+
+<form onsubmit="sendOrder(); return false;">
+
+<label>Name</label>
+<input id="name" required>
+
+<label>Email</label>
+<input id="email" required>
+
+<label>Product</label>
+
+<select id="product" onchange="updateFields()">
+
+<option>Pre-Made Handmade Card (£2.50)</option>
+<option>Personalised Card (£3)</option>
+<option>Personalised Drawing Card (£4)</option>
+<option>Premium Pack (£15)</option>
+
+</select>
+
+<div id="occasionBox">
+
+<label>Occasion</label>
+
+<select id="occasion">
+
+<option>Happy Birthday</option>
+<option>Congratulations</option>
+<option>Thank You</option>
+<option>Merry Christmas</option>
+<option>Happy Easter</option>
+<option>Good Luck</option>
+<option>See You Soon</option>
+
+</select>
+
+</div>
+
+<div id="messageBox">
+
+<label>Custom Message</label>
+<textarea id="message"></textarea>
+
+</div>
+
+<div id="drawingBox">
+
+<label>What drawing would you like included?</label>
+<textarea id="drawing"></textarea>
+
+</div>
+
+<button type="submit">Send Email Order</button>
+
+</form>
+
+<br>
+
+<button onclick="paypal()">Continue to PayPal</button>
+
+</section>
+
+<section id="gallery">
+
+<h2>Gallery</h2>
+
+<div class="gallery">
+
+<img src="https://images.unsplash.com/photo-1513807762437-8c8dee6b3776">
+<img src="https://images.unsplash.com/photo-1607344645866-009c320b63e0">
+<img src="https://images.unsplash.com/photo-1580136579312-94651dfd596d">
+<img src="https://images.unsplash.com/photo-1515934751635-c81c6bc9a2d8">
+
+</div>
+
+</section>
+
+<section id="faq">
+
+<h2>FAQ</h2>
+
+<div class="faq" onclick="toggleFAQ(this)">
+<b>When should I order?</b>
+<p>Two weeks in advance for most orders. Premium cards require one month.</p>
+</div>
+
+<div class="faq" onclick="toggleFAQ(this)">
+<b>How long does delivery take?</b>
+<p>1–5 days within the UK.</p>
+</div>
+
+<div class="faq" onclick="toggleFAQ(this)">
+<b>Do you ship internationally?</b>
+<p>No, currently UK only.</p>
+</div>
+
+</section>
+
+<footer>
+
+<p>Ink & Fold Studio</p>
+<p>25mwilson@saintcecilias.london</p>
+
+</footer>
+
+<script>
+
+function selectProduct(product){
+
+document.getElementById("product").value=product;
+
+updateFields();
+
+window.location.href="#order";
+
+}
+
+function updateFields(){
+
+var product=document.getElementById("product").value;
+
+if(product === "Pre-Made Handmade Card (£2.50)"){
+document.getElementById("occasionBox").style.display="block";
+document.getElementById("messageBox").style.display="none";
+}else{
+document.getElementById("occasionBox").style.display="none";
+document.getElementById("messageBox").style.display="block";
+}
+
+if(product === "Personalised Drawing Card (£4)" || product === "Premium Pack (£15)"){
+document.getElementById("drawingBox").style.display="block";
+}else{
+document.getElementById("drawingBox").style.display="none";
+}
+
+}
+
+function toggleFAQ(element){
+
+var p=element.querySelector("p");
+
+if(p.style.display==="block"){
+p.style.display="none";
+}else{
+p.style.display="block";
+}
+
+}
+
+function sendOrder(){
+
+var name=document.getElementById("name").value;
+var email=document.getElementById("email").value;
+var product=document.getElementById("product").value;
+var message=document.getElementById("message").value;
+var drawing=document.getElementById("drawing").value;
+
+var body=
+"Name: "+name+
+"%0D%0AEmail: "+email+
+"%0D%0AProduct: "+product+
+"%0D%0AMessage: "+message+
+"%0D%0ADrawing: "+drawing;
+
+window.location.href="mailto:25mwilson@saintcecilias.london?subject=Card Order&body="+body;
+
+}
+
+function paypal(){
+
+window.open("https://www.paypal.com","_blank");
+
+}
+
+updateFields();
+
+</script>
+
+</body>
+</html>
